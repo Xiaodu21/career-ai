@@ -1,0 +1,76 @@
+.skill-row {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  flex-wrap: wrap;
+  padding: 18rpx 0;
+  border-bottom: 1rpx dashed #e8ebf2;
+}
+
+.skill-name {
+  flex: 1 1 220rpx;
+  width: auto;
+}
+
+.skill-row slider {
+  flex: 1 1 220rpx;
+  width: auto;
+}
+
+.mini-danger {
+  width: auto;
+  margin: 0;
+  padding: 0 18rpx;
+  min-height: 58rpx;
+  line-height: 58rpx;
+  font-size: 22rpx;
+  color: #e11d48;
+  background: #fff1f2;
+  border-radius: 12rpx;
+}
+
+.target-field {
+  margin-top: 28rpx;
+}
+
+.chart {
+  padding: 24rpx;
+  border-radius: 18rpx;
+  background: #fafaff;
+  border: 1rpx solid #e6e4fb;
+}
+
+.chart-row {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  margin: 18rpx 0;
+}
+
+.chart-label {
+  width: 130rpx;
+  font-size: 23rpx;
+  color: #4b5563;
+}
+
+.bar-track {
+  flex: 1;
+  height: 16rpx;
+  border-radius: 999rpx;
+  background: #e5e7eb;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 999rpx;
+  background: linear-gradient(90deg, #4f46e5, #06b6d4);
+}
+
+.chart-score {
+  width: 52rpx;
+  text-align: right;
+  font-size: 23rpx;
+  font-weight: 650;
+  color: #4f46e5;
+}

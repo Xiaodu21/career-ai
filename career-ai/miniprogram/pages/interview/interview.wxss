@@ -1,0 +1,135 @@
+.progress-head {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding-bottom: 24rpx;
+  border-bottom: 1rpx solid #eef0f5;
+  margin-bottom: 24rpx;
+}
+
+.progress-ring {
+  flex: 0 0 104rpx;
+  width: 104rpx;
+  height: 104rpx;
+  border-radius: 50%;
+  border: 8rpx solid #c7d2fe;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #4f46e5;
+  font-size: 25rpx;
+  font-weight: 700;
+  background: #eef2ff;
+}
+
+.progress-title {
+  font-size: 30rpx;
+  font-weight: 650;
+  margin-bottom: 8rpx;
+}
+
+.question-box {
+  display: flex;
+  gap: 16rpx;
+  align-items: flex-start;
+  padding: 26rpx;
+  border-radius: 18rpx;
+  background: linear-gradient(135deg, #eef2ff, #ecfeff);
+  border: 1rpx solid #e0e7ff;
+  margin-bottom: 22rpx;
+}
+
+.q-index {
+  flex: 0 0 auto;
+  padding: 6rpx 12rpx;
+  border-radius: 10rpx;
+  background: #fff;
+  color: #4f46e5;
+  font-size: 22rpx;
+  font-weight: 700;
+}
+
+.q-text {
+  font-size: 28rpx;
+  line-height: 1.7;
+  font-weight: 550;
+}
+
+.answer-textarea {
+  min-height: 260rpx;
+}
+
+.feedback {
+  margin-top: 28rpx;
+  padding: 26rpx;
+  border-radius: 18rpx;
+  background: #fafaff;
+  border: 1rpx solid #e6e4fb;
+}
+
+.feedback-score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 18rpx;
+}
+
+.score-number {
+  font-size: 64rpx;
+  line-height: 1.1;
+  font-weight: 750;
+  color: #4f46e5;
+}
+
+.sample {
+  padding: 22rpx;
+  border-radius: 14rpx;
+  background: #fff;
+  border: 1rpx solid #eef0f5;
+  color: #4b5563;
+  font-size: 24rpx;
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+.summary-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18rpx;
+  margin-bottom: 24rpx;
+}
+
+.average {
+  flex: 0 0 auto;
+  padding: 10rpx 16rpx;
+  border-radius: 999rpx;
+  background: #f0fdf4;
+  color: #15803d;
+  font-size: 23rpx;
+  font-weight: 650;
+}
+
+.result-item {
+  padding: 22rpx;
+  border: 1rpx solid #eef0f5;
+  border-radius: 16rpx;
+  margin-bottom: 16rpx;
+}
+
+.result-q {
+  display: flex;
+  align-items: flex-start;
+  gap: 12rpx;
+  margin-bottom: 12rpx;
+  font-size: 26rpx;
+  line-height: 1.6;
+  font-weight: 550;
+}
+
+.result-score {
+  flex: 0 0 auto;
+  color: #4f46e5;
+  font-size: 23rpx;
+  font-weight: 650;
+}

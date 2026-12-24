@@ -1,0 +1,45 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-tag">职航 AI · 大学生职业发展助手</view>
+    <view class="hero-title">让职业方向更清晰，让面试准备更充分</view>
+    <view class="hero-desc">规划方向、梳理能力、生成简历、模拟面试，一站式完成求职准备。</view>
+    <view class="hero-actions">
+      <button class="hero-primary" bindtap="openCareer">开始职业规划</button>
+      <button class="hero-secondary" bindtap="openInterview">体验模拟面试</button>
+    </view>
+  </view>
+
+  <view class="status" wx:if="{{checking}}">正在检查后端服务…</view>
+  <view class="status warning" wx:elif="{{!backendReady}}">后端服务未连接，功能页提交时会提示错误</view>
+  <view class="status ready" wx:else>后端服务已连接</view>
+
+  <view class="section-title">核心功能</view>
+  <view class="feature-grid">
+    <view class="feature-card" wx:for="{{features}}" wx:key="key" data-path="{{item.path}}" bindtap="openFeature">
+      <view class="feature-icon" style="background: {{item.bg}}; color: {{item.color}};">{{item.mark}}</view>
+      <view class="feature-title">{{item.title}}</view>
+      <view class="feature-desc">{{item.desc}}</view>
+      <view class="feature-link" style="color: {{item.color}};">立即使用 →</view>
+    </view>
+  </view>
+
+  <view class="panel">
+    <view class="section-title">建议的使用顺序</view>
+    <view class="step" wx:for="{{steps}}" wx:key="title">
+      <view class="step-index">{{index + 1}}</view>
+      <view class="grow">
+        <view class="step-title">{{item.title}}</view>
+        <view class="step-desc">{{item.desc}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="notice warning">AI 输出仅作辅助建议。简历内容必须由你提供并确认，系统不会虚构经历、技能、证书或量化成果。</view>
+
+  <view class="panel api-panel">
+    <view class="section-title">后端接口设置</view>
+    <view class="muted">手机预览或上线时，请填写可公网访问的 HTTPS 接口地址，例如 https://example.com/api。本地模拟器可继续使用 127.0.0.1。</view>
+    <input class="input api-input" value="{{apiBaseUrl}}" bindinput="onApiInput" placeholder="https://example.com/api" />
+    <button class="secondary-btn" bindtap="saveApiBaseUrl">保存并测试连接</button>
+  </view>
+</view>

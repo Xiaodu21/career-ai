@@ -1,0 +1,60 @@
+<view class="page">
+  <view class="page-heading">
+    <h2>AI 职业规划</h2>
+    <p>填写专业背景、兴趣与目标岗位，生成方向建议、技能重点和可执行的行动计划。</p>
+  </view>
+
+  <view class="panel">
+    <view class="section-title">填写基本信息</view>
+    <view class="field">
+      <text class="field-label">专业</text>
+      <input class="input" value="{{form.major}}" data-field="major" bindinput="onInput" placeholder="如：人工智能" maxlength="100" />
+    </view>
+    <view class="field">
+      <text class="field-label">年级</text>
+      <picker mode="selector" range="{{grades}}" value="{{gradeIndex}}" bindchange="onGradeChange">
+        <view class="picker"><text>{{form.grade}}</text><text class="placeholder">请选择</text></view>
+      </picker>
+    </view>
+    <view class="field">
+      <text class="field-label">兴趣方向</text>
+      <textarea class="textarea" value="{{form.interests}}" data-field="interests" bindinput="onInput" placeholder="如：计算机视觉、AIGC、自然语言处理" maxlength="500" />
+    </view>
+    <view class="field">
+      <text class="field-label">已掌握技能</text>
+      <input class="input" value="{{form.skillsText}}" data-field="skillsText" bindinput="onInput" placeholder="用逗号分隔，如：Python, PyTorch" maxlength="500" />
+    </view>
+    <view class="field">
+      <text class="field-label">目标岗位</text>
+      <input class="input" value="{{form.target}}" data-field="target" bindinput="onInput" placeholder="如：视觉算法工程师" maxlength="100" />
+    </view>
+    <button class="primary-btn" bindtap="submit" loading="{{loading}}" disabled="{{loading}}">{{loading ? '正在生成…' : '生成职业规划'}}</button>
+  </view>
+
+  <view class="panel" wx:if="{{result}}">
+    <view class="badge">AI 分析结果</view>
+    <view class="source" wx:if="{{source}}">{{source}}</view>
+    <view class="result-title">{{result.direction}}</view>
+
+    <view class="block">
+      <h4>推荐岗位方向</h4>
+      <view class="tag-list">
+        <view class="tag" wx:for="{{result.roles}}" wx:key="*this">{{item}}</view>
+      </view>
+    </view>
+
+    <view class="block">
+      <h4>技能优先级</h4>
+      <view class="list-line" wx:for="{{result.skill_priorities}}" wx:key="*this">{{index + 1}}. {{item}}</view>
+    </view>
+
+    <view class="block">
+      <h4>行动路线图</h4>
+      <view class="list-line" wx:for="{{result.roadmap}}" wx:key="*this">{{item}}</view>
+    </view>
+
+    <view class="notice warning">{{result.advice}}</view>
+  </view>
+
+  <view class="empty" wx:else>填写信息后点击「生成职业规划」查看结果</view>
+</view>

@@ -1,0 +1,6 @@
+.source {
+  float: right;
+  color: #6b7280;
+  font-size: 22rpx;
+  padding-top: 8rpx;
+}

@@ -1,0 +1,27 @@
+{
+  "description": "职航 AI 微信小程序",
+  "packOptions": {
+    "ignore": [
+      {
+        "type": "folder",
+        "value": ".workbuddy"
+      },
+      {
+        "type": "folder",
+        "value": "node_modules"
+      }
+    ],
+    "include": []
+  },
+  "setting": {
+    "bundle": false,
+    "es6": true,
+    "minified": true,
+    "postcss": true,
+    "urlCheck": true
+  },
+  "compileType": "miniprogram",
+  "appid": "wxecb11ad51674d650",
+  "projectname": "career-ai-miniprogram",
+  "miniprogramRoot": "./"
+}
