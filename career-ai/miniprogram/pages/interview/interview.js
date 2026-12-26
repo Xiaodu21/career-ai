@@ -1,6 +1,7 @@
-const api = require('../../utils/api');
+const api = require('../../utils/cloud-api');
+const { authPage } = require('../../utils/page-auth');
 
-Page({
+Page(authPage({
   data: {
     levels: ['初级', '中级', '高级'],
     levelIndex: 0,
@@ -61,7 +62,10 @@ Page({
         averageScore: 0,
         loading: false,
       });
-    }).catch(() => this.setData({ loading: false }));
+    }).catch((error) => {
+      this.setData({ loading: false });
+      wx.showToast({ title: error.message || '操作失败，请重试', icon: 'none' });
+    });
   },
 
   submitAnswer() {
@@ -70,6 +74,8 @@ Page({
     this.setData({ loading: true });
     api.answerInterview({
       interview_id: this.data.interviewId,
+      target: this.data.setup.target.trim(),
+      level: this.data.setup.level,
       question,
       answer: this.data.answerText.trim(),
     }).then((response) => {
@@ -80,7 +86,10 @@ Page({
         improvements: response.data.improvements || [],
       }]);
       this.setData({ feedback: response.data, results, loading: false });
-    }).catch(() => this.setData({ loading: false }));
+    }).catch((error) => {
+      this.setData({ loading: false });
+      wx.showToast({ title: error.message || '操作失败，请重试', icon: 'none' });
+    });
   },
 
   nextQuestion() {
@@ -117,4 +126,4 @@ Page({
       averageScore: 0,
     });
   },
-});
+}));

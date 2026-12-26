@@ -1,4 +1,15 @@
 <view class="page">
+  <view class="panel auth-panel" wx:if="{{authState === 'checking'}}">正在检查云服务登录状态…</view>
+  <view class="panel auth-panel" wx:elif="{{authState === 'signed-out'}}">
+    <view class="section-title">{{authMode === 'login' ? '手机号登录' : '手机号注册'}}</view>
+    <view class="notice">登录后即可使用 AI 职业规划，数据仅自己可见。</view>
+    <input class="auth-input" type="number" maxlength="11" placeholder="请输入 11 位手机号" data-field="phone" value="{{phone}}" bindinput="onAuthInput" />
+    <input class="auth-input" password placeholder="请输入密码（注册至少 6 位）" data-field="password" value="{{password}}" bindinput="onAuthInput" />
+    <button class="primary-btn" bindtap="onAuthSubmit" loading="{{loggingIn}}" disabled="{{loggingIn}}">{{authMode === 'login' ? '登录' : '注册并登录'}}</button>
+    <view class="auth-switch" bindtap="onAuthModeSwitch">{{authMode === 'login' ? '还没有账号？点击注册' : '已有账号？点击登录'}}</view>
+    <view class="auth-error" wx:if="{{loginError}}">{{loginError}}</view>
+  </view>
+  <view wx:else>
   <view class="page-heading">
     <h2>AI 职业规划</h2>
     <p>填写专业背景、兴趣与目标岗位，生成方向建议、技能重点和可执行的行动计划。</p>
@@ -57,4 +68,5 @@
   </view>
 
   <view class="empty" wx:else>填写信息后点击「生成职业规划」查看结果</view>
+  </view>
 </view>

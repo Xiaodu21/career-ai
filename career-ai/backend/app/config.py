@@ -23,6 +23,10 @@ class Settings(BaseSettings):
     # 数据库
     database_url: str = "sqlite:///./career_ai.db"
 
+    # 手机号密码登录：AUTH_SECRET 只能保存在后端环境变量中
+    auth_secret: str = ""
+    auth_token_days: int = 30
+
     # CORS
     frontend_origin: str = "http://localhost:5173,http://127.0.0.1:5173"
 

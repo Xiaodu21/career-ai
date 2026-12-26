@@ -1,4 +1,15 @@
 <view class="page">
+  <view class="panel auth-panel" wx:if="{{authState === 'checking'}}">正在检查云服务登录状态…</view>
+  <view class="panel auth-panel" wx:elif="{{authState === 'signed-out'}}">
+    <view class="section-title">{{authMode === 'login' ? '手机号登录' : '手机号注册'}}</view>
+    <view class="notice">登录后即可生成个人能力画像。</view>
+    <input class="auth-input" type="number" maxlength="11" placeholder="请输入 11 位手机号" data-field="phone" value="{{phone}}" bindinput="onAuthInput" />
+    <input class="auth-input" password placeholder="请输入密码（注册至少 6 位）" data-field="password" value="{{password}}" bindinput="onAuthInput" />
+    <button class="primary-btn" bindtap="onAuthSubmit" loading="{{loggingIn}}" disabled="{{loggingIn}}">{{authMode === 'login' ? '登录' : '注册并登录'}}</button>
+    <view class="auth-switch" bindtap="onAuthModeSwitch">{{authMode === 'login' ? '还没有账号？点击注册' : '已有账号？点击登录'}}</view>
+    <view class="auth-error" wx:if="{{loginError}}">{{loginError}}</view>
+  </view>
+  <view wx:else>
   <view class="page-heading">
     <h2>能力画像</h2>
     <p>为每项技能录入 0-100 的自评分，生成可视化画像与提升建议。图表只展示你填写的数据。</p>
@@ -46,4 +57,5 @@
   </view>
 
   <view class="empty" wx:else>录入技能后点击「生成能力画像」查看分析</view>
+  </view>
 </view>

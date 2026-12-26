@@ -67,13 +67,27 @@
           </template>
         </div>
         <div class="topbar-right">
-          <el-tag type="success" size="small" effect="plain" round>系统运行中</el-tag>
+          <template v-if="user">
+            <span class="user-phone">{{ user.phone }}</span>
+            <el-button size="small" text @click="signOut">退出</el-button>
+          </template>
+          <el-tag v-else type="success" size="small" effect="plain" round>系统运行中</el-tag>
         </div>
       </el-header>
 
       <el-main class="main-area">
         <div class="page-wrap">
-          <router-view />
+          <div v-if="!user" class="web-auth-panel">
+            <div class="auth-heading">{{ authMode === 'login' ? '手机号登录' : '手机号注册' }}</div>
+            <p>测试版支持手机号和密码登录，无需企业认证。简历和面试记录仅自己可见。</p>
+            <el-input v-model="phone" maxlength="11" placeholder="请输入 11 位手机号" />
+            <el-input v-model="password" type="password" show-password placeholder="请输入密码（注册至少 6 位）" @keyup.enter="submitAuth" />
+            <el-button type="primary" :loading="authLoading" @click="submitAuth">{{ authMode === 'login' ? '登录' : '注册并登录' }}</el-button>
+            <el-button text @click="toggleAuthMode">{{ authMode === 'login' ? '还没有账号？点击注册' : '已有账号？点击登录' }}</el-button>
+            <el-button text type="info" @click="$router.push('/admin')">管理员数据看板</el-button>
+            <div v-if="authError" class="auth-error">{{ authError }}</div>
+          </div>
+          <router-view v-else />
         </div>
       </el-main>
     </el-container>
@@ -83,10 +97,45 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import api from '../api'
+import { authenticate, clearSession, getUser } from '../auth'
 
 const route = useRoute()
 const router = useRouter()
 const isMobile = ref(false)
+const user = ref(getUser())
+const phone = ref('')
+const password = ref('')
+const authMode = ref('login')
+const authLoading = ref(false)
+const authError = ref('')
+
+function toggleAuthMode() {
+  authMode.value = authMode.value === 'login' ? 'register' : 'login'
+  authError.value = ''
+}
+
+async function submitAuth() {
+  authError.value = ''
+  if (!/^1\d{10}$/.test(phone.value)) { authError.value = '请输入正确的 11 位手机号'; return }
+  if (password.value.length < 6) { authError.value = '密码至少需要 6 位'; return }
+  authLoading.value = true
+  try {
+    const data = await authenticate(authMode.value, phone.value, password.value)
+    user.value = data.user
+    password.value = ''
+  } catch (error) {
+    authError.value = error.response?.data?.detail || '登录失败，请稍后重试'
+  } finally {
+    authLoading.value = false
+  }
+}
+
+function signOut() {
+  clearSession()
+  user.value = null
+  router.push('/')
+}
 
 function onNavChange(path) {
   router.push(path)
@@ -96,17 +145,53 @@ const checkScreen = () => {
   isMobile.value = window.innerWidth <= 900
 }
 
+async function validateSession() {
+  if (!user.value) return
+  try {
+    const response = await api.get('/auth/me')
+    user.value = response.data
+  } catch (error) {
+    if (error.response?.status === 401) {
+      clearSession()
+      user.value = null
+    }
+  }
+}
+
+function handleAuthExpired() {
+  user.value = null
+  router.push('/')
+}
+
 onMounted(() => {
   checkScreen()
+  validateSession()
   window.addEventListener('resize', checkScreen)
+  window.addEventListener('career-ai-auth-expired', handleAuthExpired)
 })
 
 onBeforeUnmount(() => {
   window.removeEventListener('resize', checkScreen)
+  window.removeEventListener('career-ai-auth-expired', handleAuthExpired)
 })
 </script>
 
 <style scoped>
+.web-auth-panel {
+  max-width: 460px;
+  margin: 40px auto;
+  padding: 28px;
+  background: #fff;
+  border: 1px solid #e8ebf2;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.web-auth-panel p { margin: 0 0 6px; color: #6b7280; line-height: 1.7; }
+.auth-heading { font-size: 22px; font-weight: 700; }
+.auth-error { color: #dc2626; font-size: 13px; }
+.user-phone { margin-right: 12px; color: #4b5563; }
 .app-shell {
   height: 100vh;
   min-height: 620px;

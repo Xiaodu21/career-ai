@@ -10,5 +10,11 @@ services:
     envVars:
       - key: AI_MODE
         value: mock
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: AUTH_TOKEN_DAYS
+        value: "30"
+      - key: FRONTEND_ORIGIN
+        value: https://career-ai-test.app.workbuddy.host
       - key: DATABASE_URL
         sync: false

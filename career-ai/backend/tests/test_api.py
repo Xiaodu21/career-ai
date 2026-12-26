@@ -1,24 +1,40 @@
 """接口自动化测试：使用临时 SQLite 库，不污染演示数据。"""
 
 import os
+import tempfile
 
-_TEST_DB = "/tmp/career_ai_pytest.db"
+_TEST_DB = os.path.join(tempfile.gettempdir(), "career_ai_pytest.db")
 if os.path.exists(_TEST_DB):
     os.remove(_TEST_DB)
 
 os.environ["DATABASE_URL"] = f"sqlite:///{_TEST_DB}"
 os.environ["AI_MODE"] = "mock"
+os.environ["AUTH_SECRET"] = "pytest-secret-123456789012345678901234567890"
 
 import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 
+from app.auth import get_current_user  # noqa: E402
+from app.database import SessionLocal, init_db  # noqa: E402
 from app.main import app  # noqa: E402
+from app.models import User  # noqa: E402
 
 
 @pytest.fixture(scope="module")
 def client():
+    init_db()
+    db = SessionLocal()
+    user = User(phone="13800000000", password_hash="test")
+    db.add(user)
+    db.commit()
+    db.refresh(user)
+    app.dependency_overrides[get_current_user] = lambda: user
     with TestClient(app) as test_client:
         yield test_client
+    app.dependency_overrides.clear()
+    db.delete(user)
+    db.commit()
+    db.close()
 
 
 def test_health(client):

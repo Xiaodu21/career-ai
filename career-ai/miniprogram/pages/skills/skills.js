@@ -1,6 +1,7 @@
-const api = require('../../utils/api');
+const api = require('../../utils/cloud-api');
+const { authPage } = require('../../utils/page-auth');
 
-Page({
+Page(authPage({
   data: {
     form: {
       target: '',
@@ -59,6 +60,9 @@ Page({
           loading: false,
         });
       })
-      .catch(() => this.setData({ loading: false }));
+      .catch((error) => {
+        this.setData({ loading: false });
+        wx.showToast({ title: error.message || '分析失败，请重试', icon: 'none' });
+      });
   },
-});
+}));

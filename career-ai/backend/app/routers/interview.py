@@ -3,7 +3,9 @@
 from fastapi import APIRouter, Depends, HTTPException, Response
 from sqlalchemy.orm import Session
 
+from app.auth import get_current_user
 from app.database import get_db
+from app.models import User
 from app.schemas import (
     InterviewAnswerRequest,
     InterviewAnswerResponse,
@@ -20,8 +22,9 @@ async def interview_start(
     req: InterviewStartRequest,
     response: Response,
     db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
 ) -> InterviewStartResponse:
-    interview_id, questions, used_mock = await start_interview(db, req.model_dump())
+    interview_id, questions, used_mock = await start_interview(db, req.model_dump(), user.id)
     response.headers["X-AI-Source"] = "mock" if used_mock else "api"
     return InterviewStartResponse(interview_id=interview_id, questions=questions)
 
@@ -31,9 +34,10 @@ async def interview_answer(
     req: InterviewAnswerRequest,
     response: Response,
     db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
 ) -> InterviewAnswerResponse:
     try:
-        data, used_mock = await answer_interview(db, req.model_dump())
+        data, used_mock = await answer_interview(db, req.model_dump(), user.id)
     except LookupError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
     response.headers["X-AI-Source"] = "mock" if used_mock else "api"

@@ -102,6 +102,27 @@ class InterviewAnswerResponse(BaseModel):
     overall: str
 
 
+class PhoneRegisterRequest(BaseModel):
+    phone: str = Field(..., pattern=r"^1\d{10}$")
+    password: str = Field(..., min_length=6, max_length=128)
+
+
+class PhoneLoginRequest(BaseModel):
+    phone: str = Field(..., pattern=r"^1\d{10}$")
+    password: str = Field(..., min_length=1, max_length=128)
+
+
+class UserResponse(BaseModel):
+    id: int
+    phone: str
+    name: str
+
+
+class LoginResponse(BaseModel):
+    token: str
+    user: UserResponse
+
+
 class HealthResponse(BaseModel):
     status: str
     ai_mode: str

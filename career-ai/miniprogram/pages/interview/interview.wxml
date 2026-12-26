@@ -1,4 +1,15 @@
 <view class="page">
+  <view class="panel auth-panel" wx:if="{{authState === 'checking'}}">正在检查云服务登录状态…</view>
+  <view class="panel auth-panel" wx:elif="{{authState === 'signed-out'}}">
+    <view class="section-title">{{authMode === 'login' ? '手机号登录' : '手机号注册'}}</view>
+    <view class="notice">登录后即可开始模拟面试并保存作答记录。</view>
+    <input class="auth-input" type="number" maxlength="11" placeholder="请输入 11 位手机号" data-field="phone" value="{{phone}}" bindinput="onAuthInput" />
+    <input class="auth-input" password placeholder="请输入密码（注册至少 6 位）" data-field="password" value="{{password}}" bindinput="onAuthInput" />
+    <button class="primary-btn" bindtap="onAuthSubmit" loading="{{loggingIn}}" disabled="{{loggingIn}}">{{authMode === 'login' ? '登录' : '注册并登录'}}</button>
+    <view class="auth-switch" bindtap="onAuthModeSwitch">{{authMode === 'login' ? '还没有账号？点击注册' : '已有账号？点击登录'}}</view>
+    <view class="auth-error" wx:if="{{loginError}}">{{loginError}}</view>
+  </view>
+  <view wx:else>
   <view class="page-heading">
     <h2>AI 模拟面试</h2>
     <p>选择岗位与难度生成问题，逐题作答后获得结构化反馈。当前为文字模拟面试。</p>
@@ -82,5 +93,6 @@
       <view class="muted" wx:if="{{item.improvements.length}}">主要改进：{{item.improvements[0]}}</view>
     </view>
     <button class="primary-btn" bindtap="reset">再练一次</button>
+  </view>
   </view>
 </view>

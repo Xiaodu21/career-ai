@@ -1,9 +1,17 @@
 import axios from 'axios'
 import { ElMessage } from 'element-plus'
+import { clearSession, getToken } from './auth'
 
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000/api',
+  baseURL: import.meta.env.VITE_API_BASE_URL || '/api/v2',
   timeout: 60000,
+})
+
+api.interceptors.request.use((config) => {
+  config.params = { ...(config.params || {}), sharecode: import.meta.env.VITE_SHARE_CODE || 'IVXMOF65JE', _t: Date.now() }
+  const token = getToken()
+  if (token) config.headers = { ...(config.headers || {}), 'X-Auth-Token': token }
+  return config
 })
 
 api.interceptors.response.use(
@@ -14,6 +22,11 @@ api.interceptors.response.use(
     if (typeof detail === 'string') message = detail
     else if (Array.isArray(detail) && detail.length) message = detail[0]?.msg || message
     else if (error.message?.includes('timeout')) message = '请求超时，请稍后重试'
+    if (error.response?.status === 401) {
+      clearSession()
+      message = '登录状态已失效，请重新登录'
+      window.dispatchEvent(new CustomEvent('career-ai-auth-expired'))
+    }
     ElMessage.error(message)
     return Promise.reject(error)
   },

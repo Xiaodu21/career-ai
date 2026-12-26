@@ -1,6 +1,7 @@
-const api = require('../../utils/api');
+const api = require('../../utils/cloud-api');
+const { authPage } = require('../../utils/page-auth');
 
-Page({
+Page(authPage({
   data: {
     grades: ['大一', '大二', '大三', '大四', '研一', '研二', '研三', '其他'],
     gradeIndex: 2,
@@ -55,11 +56,12 @@ Page({
     }).then((response) => {
       this.setData({
         result: response.data,
-        source: response.header && response.header['X-AI-Source'] ? '真实模型' : '',
+        source: response.header && response.header['X-AI-Source'] === 'api' ? '真实 AI' : '演示 AI',
         loading: false,
       });
-    }).catch(() => {
+    }).catch((error) => {
       this.setData({ loading: false });
+      wx.showToast({ title: error.message || '生成失败，请重试', icon: 'none' });
     });
   },
-});
+}));

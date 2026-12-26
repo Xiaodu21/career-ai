@@ -20,8 +20,9 @@ async def generate_resume(payload: dict[str, Any]) -> tuple[dict[str, Any], bool
     return await get_ai_service().complete("resume_generate", payload)
 
 
-def save_resume(db: Session, payload: dict[str, Any]) -> Resume:
+def save_resume(db: Session, payload: dict[str, Any], user_id: int) -> Resume:
     resume = Resume(
+        user_id=user_id,
         title=payload["title"],
         content=payload["content"],
         sections=payload.get("sections") or {},
@@ -32,15 +33,20 @@ def save_resume(db: Session, payload: dict[str, Any]) -> Resume:
     return resume
 
 
-def get_resume(db: Session, resume_id: int) -> Resume | None:
-    return db.query(Resume).filter(Resume.id == resume_id).first()
+def get_resume(db: Session, resume_id: int, user_id: int) -> Resume | None:
+    return (
+        db.query(Resume)
+        .filter(Resume.id == resume_id, Resume.user_id == user_id)
+        .first()
+    )
 
 
 async def start_interview(
-    db: Session, payload: dict[str, Any]
+    db: Session, payload: dict[str, Any], user_id: int
 ) -> tuple[int, list[str], bool]:
     data, used_mock = await get_ai_service().complete("interview_questions", payload)
     interview = Interview(
+        user_id=user_id,
         target=payload["target"],
         level=payload["level"],
         questions=data["questions"],
@@ -52,10 +58,14 @@ async def start_interview(
 
 
 async def answer_interview(
-    db: Session, payload: dict[str, Any]
+    db: Session, payload: dict[str, Any], user_id: int
 ) -> tuple[dict[str, Any], bool]:
     interview_id = payload["interview_id"]
-    interview = db.query(Interview).filter(Interview.id == interview_id).first()
+    interview = (
+        db.query(Interview)
+        .filter(Interview.id == interview_id, Interview.user_id == user_id)
+        .first()
+    )
     if interview is None:
         raise LookupError(f"面试记录 {interview_id} 不存在")
 

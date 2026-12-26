@@ -1,6 +1,7 @@
-const api = require('../../utils/api');
+const api = require('../../utils/cloud-api');
+const { authPage } = require('../../utils/page-auth');
 
-Page({
+Page(authPage({
   data: {
     form: {
       name: '',
@@ -58,7 +59,10 @@ Page({
         readData: null,
         generating: false,
       });
-    }).catch(() => this.setData({ generating: false }));
+    }).catch((error) => {
+      this.setData({ generating: false });
+      wx.showToast({ title: error.message || '生成失败，请重试', icon: 'none' });
+    });
   },
 
   save() {
@@ -74,7 +78,10 @@ Page({
     }).then((response) => {
       this.setData({ savedId: response.data.id, saving: false });
       wx.showToast({ title: '简历已保存', icon: 'success' });
-    }).catch(() => this.setData({ saving: false }));
+    }).catch((error) => {
+      this.setData({ saving: false });
+      wx.showToast({ title: error.message || '保存失败，请重试', icon: 'none' });
+    });
   },
 
   readBack() {
@@ -82,6 +89,9 @@ Page({
     this.setData({ reading: true });
     api.readResume(this.data.savedId).then((response) => {
       this.setData({ readData: response.data, reading: false });
-    }).catch(() => this.setData({ reading: false }));
+    }).catch((error) => {
+      this.setData({ reading: false });
+      wx.showToast({ title: error.message || '读取失败，请重试', icon: 'none' });
+    });
   },
-});
+}));

@@ -38,6 +38,12 @@ const routes = [
       },
     ],
   },
+  {
+    path: '/admin',
+    name: 'admin',
+    component: () => import('../views/AdminView.vue'),
+    meta: { title: '用户数据看板' },
+  },
   { path: '/:pathMatch(.*)*', redirect: '/' },
 ]
 

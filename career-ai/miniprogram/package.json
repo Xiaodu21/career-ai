@@ -1,9 +1,0 @@
-{
-  "name": "career-ai-miniprogram",
-  "private": true,
-  "version": "1.0.0",
-  "description": "职航 AI 原生微信小程序",
-  "dependencies": {
-    "@tencent-ai/workbuddy-analytics": "latest"
-  }
-}
